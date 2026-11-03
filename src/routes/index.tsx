@@ -205,6 +205,20 @@ function Index() {
         </div>
       </section>
 
+      {/* Original */}
+      <section className="mx-auto max-w-4xl px-5 pt-24 text-center">
+        <span className="inline-flex items-center gap-2 rounded-full bg-mint px-3 py-1 text-sm font-bold pop"><Sparkles className="h-4 w-4" /> Our approach</span>
+        <h2 className="mt-5 text-3xl font-extrabold md:text-5xl">Built from market patterns, not copied from competitors.</h2>
+        <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
+          Before building CampusFlow, we looked at how popular productivity apps set up their free and paid plans. That showed us what people value and what tends to get in the way. Then we started fresh. Our plans, our wording and our design are all original and made for student life.
+        </p>
+        <div className="mt-8 grid gap-4 sm:grid-cols-3">
+          {[["Studied", "common tier patterns"], ["Rethought", "them for students"], ["Created", "an original offer"]].map(([a, b]) => (
+            <div key={a} className="rounded-2xl bg-card p-4 pop"><p className="font-display text-xl font-extrabold text-primary">{a}</p><p className="text-sm text-muted-foreground">{b}</p></div>
+          ))}
+        </div>
+      </section>
+
       {/* Testimonials */}
       <section className="mx-auto max-w-6xl px-5 py-24">
         <h2 className="text-4xl font-extrabold md:text-5xl">What students might say</h2>

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
   CalendarClock, ListChecks, Users, Sparkles, BookOpen, Timer, Check, ArrowRight,
-  Zap, GraduationCap, Brain, HeartHandshake, AlertTriangle, Layers, Clock,
+  Zap, GraduationCap, FileUp, CalendarRange, Calculator, Flame, Brain, HeartHandshake, AlertTriangle, Layers, Clock,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -29,6 +29,14 @@ const features = [
   { icon: ListChecks, title: "Personal tasks too", text: "Laundry, rent, club meetings. They all compete for your time, so they live here too.", bg: "bg-secondary" },
 ];
 
+const smartTools = [
+  { icon: FileUp, title: "Syllabus import", text: "Paste your syllabus or drop in the PDF. Every due date shows up on its own, no typing one by one.", eg: "12 due dates found in BIO 201", bg: "bg-sky" },
+  { icon: AlertTriangle, title: "Crunch-week warning", text: "Spots weeks where three or more deadlines pile up and suggests what to start a few days early.", eg: "Week 9: 4 deadlines. Start the essay Monday.", bg: "bg-sun" },
+  { icon: CalendarRange, title: "Exam countdown plan", text: "Works backwards from exam day and turns it into short, doable review sessions.", eg: "Chem final: 8 sessions × 40 min", bg: "bg-mint" },
+  { icon: Calculator, title: "Grade check", text: "Ask \u201cwhat do I need on the final to keep a B?\u201d and get the answer in one line.", eg: "You need 74% on the final for a B.", bg: "bg-accent text-accent-foreground" },
+  { icon: Flame, title: "Study streaks", text: "A simple timer for each session that counts the days you showed up. No guilt, just progress.", eg: "🔥 11-day streak", bg: "bg-primary text-primary-foreground" },
+];
+
 const tiers = [
   { name: "Starter", price: "$0", note: "free forever", desc: "Everything you need for a single semester.", items: ["Up to 6 courses", "Assignments & due dates", "Weekly view + reminders", "Mobile-friendly web app"], cta: "Start free", featured: false },
   { name: "Student Pro", price: "$4", note: "per month · .edu pricing", desc: "For students juggling heavy course loads.", items: ["Unlimited courses", "Semester timeline", "Next-up AI suggestions", "Study session planner", "Calendar sync"], cta: "Go Pro", featured: true },
@@ -51,7 +59,7 @@ function Index() {
           CampusFlow
         </a>
         <nav className="hidden gap-7 text-sm font-semibold md:flex">
-          <a href="#features">Features</a><a href="#different">Why us</a><a href="#pricing">Pricing</a>
+          <a href="#features">Features</a><a href="#smart-tools">Smart tools</a><a href="#different">Why us</a><a href="#pricing">Pricing</a>
         </nav>
         <a href="#pricing" className={`${btn} bg-ink text-ink-foreground px-4 py-2 text-sm`}>Get started</a>
       </header>
@@ -133,6 +141,25 @@ function Index() {
               <p className="mt-2 text-muted-foreground">{text}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Smart tools */}
+      <section id="smart-tools" className="bg-secondary py-24">
+        <div className="mx-auto max-w-6xl px-5">
+          <p className="font-bold text-primary">SMART TOOLS</p>
+          <h2 className="mt-2 text-4xl font-extrabold md:text-5xl">Less planning. More doing.</h2>
+          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">Five tools that do the boring parts of staying on top of the semester for you.</p>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {smartTools.map(({ icon: I, title, text, eg, bg }) => (
+              <div key={title} className="flex flex-col rounded-3xl bg-card p-6 pop transition-transform hover:-translate-y-1">
+                <span className={`grid h-12 w-12 place-items-center rounded-2xl border-2 ${bg}`}><I className="h-6 w-6" /></span>
+                <h3 className="mt-5 text-xl font-bold">{title}</h3>
+                <p className="mt-2 flex-1 text-muted-foreground">{text}</p>
+                <p className="mt-5 rounded-xl border-2 border-dashed px-3 py-2 text-sm font-semibold">{eg}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

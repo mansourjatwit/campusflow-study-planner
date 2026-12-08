@@ -77,7 +77,7 @@ function Index() {
             CampusFlow pulls your assignments, exams, group work and life stuff into one easy planner, then shows you exactly what to tackle today.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
-            <a href="#pricing" className={`${btn} bg-primary text-primary-foreground`}>Plan my semester free <ArrowRight className="h-4 w-4" /></a>
+            <a href="https://course-cue-task-club.lovable.app/" className={`${btn} bg-primary text-primary-foreground`}>Open Campus Task Buddy <ArrowRight className="h-4 w-4" /></a>
             <a href="#features" className={`${btn} bg-card`}>See how it works</a>
           </div>
         </div>
